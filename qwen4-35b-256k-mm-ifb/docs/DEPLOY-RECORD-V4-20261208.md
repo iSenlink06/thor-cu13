@@ -2,8 +2,8 @@
 
 - **目标硬件**：NVIDIA DRIVE Thor (`sm_110` / `sm_110a`, 64 GiB 统一内存, DriveOS CU13 + TRT 11.5.0.63)
 - **基础路线**：TensorRT-Edge-LLM v0.12.0 + `chunked-prefill-v0120.patch`（`bs=1`, 256K Chunked Prefill, MTP `--drafting-step 1`, 多模态 `visual.engine`）
-- **现役源码 / 构建脚本**：`src/http_server_thor03_v4.cpp` / `src/build_thor03_v4.sh`（宿主机工程对应 `src/http_server_v4.cpp` / `src/build_v4.sh`）
-- **产物二进制**：`bin/qwen4_http_server_mm_thor03_v4`（板上部署名 `qwen4_http_server_mm_v4`）
+- **现役源码 / 构建脚本**：`src/http_server_v4.cpp` / `src/build_v4.sh`
+- **产物二进制**：`bin/qwen4_http_server_mm_v4`
 - **SHA256（本仓发布件）**：`c9ede8de5fbff20a24b15a749a87c3645a61e2c691d68ff9a1c9128b7848cbfb`（原构建件 `3b4fbbffb322163ae982f0208b20690fafb482f337e49f01e8a525cd8078f0a7`，发布前对二进制内嵌构建路径做等长字符串替换，见 README「SHA 链说明」）
 
 ---

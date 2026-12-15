@@ -22,9 +22,9 @@ aarch64-linux-gnu-g++ -std=c++20 -O2 -fPIC \
   $INC \
   -Wl,--unresolved-symbols=ignore-in-shared-libs \
   -L"$TK/targets/sbsa-linux/lib" \
-  "$BASE/src/http_server_thor03_v4.cpp" \
+  "$BASE/src/http_server_v4.cpp" \
   "$DEVLINK" \
-  -o "$BASE/bin/qwen4_http_server_mm_thor03_v4" \
+  -o "$BASE/bin/qwen4_http_server_mm_v4" \
   -Wl,-rpath,"$TRT/lib:$TK/targets/sbsa-linux/lib" \
   "$B/lib/libedgellmCore.a" \
   "$B/lib/libedgellmApplicationSupport.a" \
@@ -36,5 +36,5 @@ aarch64-linux-gnu-g++ -std=c++20 -O2 -fPIC \
   "$REPO/cpp/kernels/cuteDSLArtifact/aarch64/sm_110/libcutedsl_aarch64.a" \
   -lcuda -ldl -lcudadevrt -lcudart -lpthread 2>&1 | grep -vE "^\+" | cat
 echo BUILD_RC=${PIPESTATUS[0]}
-ls -la "$BASE/bin/qwen4_http_server_mm_thor03_v4" 2>/dev/null
-file "$BASE/bin/qwen4_http_server_mm_thor03_v4" 2>/dev/null
+ls -la "$BASE/bin/qwen4_http_server_mm_v4" 2>/dev/null
+file "$BASE/bin/qwen4_http_server_mm_v4" 2>/dev/null

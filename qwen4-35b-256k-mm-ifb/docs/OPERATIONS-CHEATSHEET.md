@@ -23,7 +23,7 @@ setsid nohup bash ./start-cpp-server.sh > logs/serve-chunked.log 2>&1 < /dev/nul
 ```
 
 - 启动脚本对应关系：`start-cpp-server.sh` = IFB `bs=4`（`qwen4_http_server_mm_v5_ifb_step1`，
-  引擎 `engines-256k-mm-bs4-kv4096`）；`start-cpp-server-thor03.sh` = `v4` `bs=1`
+  引擎 `engines-256k-mm-bs4-kv4096`）
   （`qwen4_http_server_mm_v4`，引擎 `engines-256k-mm-bs1`）。**两者引擎目录不同，别混用。**
 - 8080 服务**不设开机自启**（避免抢占大页初始化内存）。
 
@@ -72,7 +72,7 @@ setsid nohup bash ./start-cpp-server.sh > logs/serve-chunked.log 2>&1 < /dev/nul
 
 - **禁止在板上编译应用源码**（板慢且易 OOM）；一律在构建宿主交叉编译
   （`aarch64-linux-gnu-g++` + `libedgellmCore.a` + `libcutedsl_aarch64.a`），
-  产物 scp 到板。脚本见 `src/build.sh` / `src/build_thor03_v4.sh` / `src/build_v5_step1.sh`。
+  产物 scp 到板。脚本见 `src/build.sh` / `src/build_v4.sh` / `src/build_v5_step1.sh`。
 - 引擎构建（TRT plan）与 HTTP server 编译是两条线：引擎用
   `scripts/build-256k-mm-bs.sh`（需大页池就位），server 用上述 build 脚本。
 
