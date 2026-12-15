@@ -6,6 +6,10 @@
 > **本仓不是什么**：当前生产部署线（pico-qwen4 v0.6.0，纯 C++ 引擎，**不依赖 TensorRT**）
 > 的多模态能力已合并进本仓。本仓的 TRT 11.4.1 / 11.5.0 只服务于 Edge-LLM 评测线；
 > **CUDA 13 底座按 `cuda13-stack/` 的坐标自取**。
+>
+> **相关仓**：llama.cpp / vLLM 0.32 / Qwen3.8 系列**历史评测线**（交叉编译、NVFP4 优化、
+> 200K/256K 上下文、DFlash2 投机、断电自愈、CUDA 13.2 共用底座）见
+> **[thor-llm](https://github.com/iSenlink06/thor-llm)**（独立仓，本仓聚焦 TensorRT 评测线 + cu13 底座）。
 
 ---
 
